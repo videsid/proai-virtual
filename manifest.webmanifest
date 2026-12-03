@@ -1,0 +1,32 @@
+{
+  "name": "ProAi Virtual",
+  "short_name": "ProAi Virtual",
+  "description": "Pengelola banyak akun dalam profil terpisah. Satu sesi aktif per grup, tanpa bentrok.",
+  "lang": "id",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14110a",
+  "theme_color": "#14110a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

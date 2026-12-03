@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#14110a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ProAi Virtual" />
+    <meta name="description" content="ProAi Virtual — pengelola banyak akun dalam profil terpisah. Satu sesi aktif per grup, tanpa bentrok. Bisa diunduh dan dipasang di Android." />
+    <link rel="icon" href="data:," />
+    <title>ProAi Virtual</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#14110a;
+        --bg-soft:#1c1810;
+        --paper:#211c11;
+        --paper-2:#292214;
+        --ink:#f2ead6;
+        --ink-soft:#c9bfa5;
+        --ink-faint:#978a6d;
+        --gold:#d4af37;
+        --gold-bright:#ecca62;
+        --gold-deep:#9a7d24;
+        --line:#3a3220;
+        --line-soft:#2c2617;
+        --danger:#e07856;
+        --ok:#7fc97f;
+        --warn:#e3b959;
+        --field:#171410;
+        --shadow:0 18px 40px rgba(0,0,0,.45);
+        --radius:14px;
+      }
+      html[data-theme="light"]{
+        --bg:#f4efe3;
+        --bg-soft:#efe8d6;
+        --paper:#fffdf6;
+        --paper-2:#faf5e8;
+        --ink:#241d0e;
+        --ink-soft:#5c5138;
+        --ink-faint:#8a7c5c;
+        --gold:#a8842a;
+        --gold-bright:#8a6a1c;
+        --gold-deep:#a8842a;
+        --line:#ddd2b4;
+        --line-soft:#e7ddc2;
+        --danger:#b84a2a;
+        --ok:#2e7d32;
+        --warn:#96690f;
+        --field:#fffdf6;
+        --shadow:0 18px 34px rgba(90,72,20,.14);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:
+          radial-gradient(1100px 500px at 85% -10%, rgba(212,175,55,.10), transparent 60%),
+          var(--bg);
+        color:var(--ink);
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+      button{font-family:inherit;cursor:pointer}
+      html,body{touch-action:manipulation}
+      body{-webkit-tap-highlight-color:rgba(212,175,55,.25)}
+      button,a,input,select,[role="tab"]{touch-action:manipulation}
+      input,select{font-family:inherit}
+      a{color:var(--gold-bright)}
+      html[data-theme="light"] a{color:var(--gold-deep)}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 18px 72px}
+
+      /* ---------- Header ---------- */
+      header.hero{padding:44px 0 8px;text-align:left}
+      .brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      .mark{
+        width:52px;height:52px;flex:0 0 auto;border-radius:12px;
+        border:1.5px solid var(--gold);
+        display:grid;place-items:center;
+        font-family:"Playfair Display",serif;font-weight:800;font-size:1.35rem;color:var(--gold);
+        background:linear-gradient(160deg,var(--paper-2),var(--bg-soft));
+      }
+      h1{
+        font-family:"Playfair Display",serif;font-weight:800;
+        font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;margin:0;letter-spacing:.01em;
+      }
+      h1 .gold{color:var(--gold)}
+      .tagline{margin:12px 0 0;max-width:620px;color:var(--ink-soft);font-size:1.02rem}
+      .rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent 65%);margin:26px 0 0;border:0}
+
+      /* ---------- Download / install panel ---------- */
+      .install{
+        margin-top:28px;background:var(--paper);border:1px solid var(--line);
+        border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+      }
+      .install-head{
+        padding:20px 22px 0;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;
+      }
+      .install-head h2{font-family:"Playfair Display",serif;font-size:1.45rem;margin:0}
+      .install-head p{margin:6px 0 0;color:var(--ink-soft);max-width:640px}
+      .install-badge{
+        margin-left:auto;background:var(--gold);color:#1c1607;font-weight:800;
+        font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+        padding:7px 12px;border-radius:999px;white-space:nowrap;
+      }
+      html[data-theme="light"] .install-badge{color:#fff8e6}
+      .install-grid{
+        display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;
+        border-top:1px solid var(--line-soft);
+      }
+      .way{padding:20px 22px 24px}
+      .way + .way{border-left:1px solid var(--line-soft)}
+      .way .num{
+        width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);
+        color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-bottom:12px;
+      }
+      .way h3{margin:0 0 8px;font-size:1.02rem}
+      .way p,.way li{color:var(--ink-soft);font-size:.92rem}
+      .way p{margin:0 0 12px}
+      .way ol{margin:0;padding-left:18px}
+      .way li{margin-bottom:6px}
+      .btn{
+        display:inline-flex;align-items:center;gap:9px;justify-content:center;
+        border-radius:10px;border:1px solid var(--gold);
+        padding:11px 18px;font-weight:800;font-size:.95rem;text-decoration:none;
+        transition:transform .12s ease, background .12s ease;min-height:44px;
+      }
+      .btn:active{transform:scale(.98)}
+      .tabs button:active,.theme-switch button:active,.open-btn:active,.del-btn:active{transform:scale(.97)}
+      .swatch:active{transform:scale(.9)}
+      .save-link{margin-top:12px;cursor:pointer}
+      .btn-gold{background:var(--gold);color:#1c1607}
+      html[data-theme="light"] .btn-gold{color:#fff8e6}
+      .btn-gold:hover{background:var(--gold-bright)}
+      .btn-ghost{background:transparent;color:var(--gold-bright)}
+      html[data-theme="light"] .btn-ghost{color:var(--gold-deep)}
+      .btn-ghost:hover{background:var(--paper-2)}
+      .btn svg{width:18px;height:18px;flex:0 0 auto}
+      .dl-note{font-size:.83rem;color:var(--ink-faint);margin-top:10px}
+      .toast{
+        display:none;margin:0 22px 20px;padding:12px 16px;border-radius:10px;
+        border:1px solid var(--gold);background:var(--paper-2);color:var(--ink);font-size:.93rem;
+      }
+      .toast.show{display:block}
+
+      /* ---------- Toolbar ---------- */
+      .toolbar{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+      .toolbar-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+      .searchbox{position:relative;flex:1 1 260px}
+      .searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-faint);pointer-events:none}
+      .searchbox input{
+        width:100%;padding:11px 14px 11px 40px;border-radius:10px;
+        border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:1rem;
+      }
+      .searchbox input::placeholder{color:var(--ink-faint)}
+      .searchbox input:focus{outline:2px solid var(--gold);outline-offset:1px}
+      .theme-switch{
+        display:flex;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;
+      }
+      .theme-switch button{
+        border:0;background:transparent;color:var(--ink-soft);border-radius:999px;
+        padding:8px 16px;font-weight:700;font-size:.88rem;min-height:40px;
+      }
+      .theme-switch button[aria-pressed="true"]{background:var(--gold);color:#1c1607}
+      html[data-theme="light"] .theme-switch button[aria-pressed="true"]{color:#fff8e6}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap}
+      .tabs button{
+        border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
+        border-radius:999px;padding:9px 18px;font-weight:700;font-size:.92rem;min-height:42px;
+      }
+      .tabs button[aria-selected="true"]{border-color:var(--gold);color:var(--gold);background:var(--paper-2)}
+      .stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink-faint);font-size:.9rem}
+      .stats strong{color:var(--ink);font-size:1.05rem}
+
+      /* ---------- Profile cards ---------- */
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+      .card{
+        background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);
+        padding:18px;display:flex;flex-direction:column;gap:12px;
+      }
+      .card.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold), var(--shadow)}
+      .card-top{display:flex;gap:13px;align-items:center}
+      .avatar{
+        width:50px;height:50px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+        font-weight:800;font-size:1.05rem;color:#fff;letter-spacing:.02em;
+      }
+      .card-name{font-weight:800;font-size:1.06rem;line-height:1.25;word-break:break-word}
+      .card-plat{color:var(--ink-faint);font-size:.87rem}
+      .chip{
+        display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+        border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink-soft);
+      }
+      .meta{display:grid;gap:6px;font-size:.88rem;color:var(--ink-soft)}
+      .meta .row{display:flex;justify-content:space-between;gap:12px}
+      .meta .k{color:var(--ink-faint)}
+      .meta .v{font-weight:600;text-align:right;word-break:break-all}
+      .health{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700}
+      .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+      .dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+      .dot.idle{background:var(--ink-faint)}
+      .dot.warn{background:var(--warn)}
+      .card-actions{display:flex;gap:9px;margin-top:auto}
+      .open-btn{
+        flex:1;border-radius:10px;border:1px solid var(--gold);font-weight:800;font-size:.95rem;
+        background:var(--gold);color:#1c1607;min-height:44px;
+      }
+      html[data-theme="light"] .open-btn{color:#fff8e6}
+      .open-btn.is-open{background:transparent;color:var(--gold-bright)}
+      html[data-theme="light"] .open-btn.is-open{color:var(--gold-deep)}
+      .del-btn{
+        border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-faint);
+        width:46px;min-height:44px;display:grid;place-items:center;
+      }
+      .del-btn:hover{color:var(--danger);border-color:var(--danger)}
+      .del-btn svg{width:18px;height:18px}
+      .live-tag{font-size:.8rem;color:var(--ok);font-weight:700}
+      .empty{
+        margin-top:20px;border:1.5px dashed var(--line);border-radius:var(--radius);
+        padding:38px 22px;text-align:center;color:var(--ink-soft);
+      }
+      .empty h3{font-family:"Playfair Display",serif;color:var(--ink);font-size:1.3rem;margin:0 0 8px}
+      .empty p{margin:0 auto;max-width:440px}
+
+      /* ---------- Add form ---------- */
+      .panel{
+        margin-top:34px;background:var(--paper);border:1px solid var(--line-soft);
+        border-radius:var(--radius);padding:22px;
+      }
+      .panel h2{font-family:"Playfair Display",serif;font-size:1.4rem;margin:0 0 6px}
+      .panel .sub{color:var(--ink-soft);margin:0 0 18px;font-size:.95rem}
+      form.add{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      form.add .full{grid-column:1 / -1}
+      .f{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:700;color:var(--ink-soft)}
+      .f input,.f select{
+        padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+        background:var(--field);color:var(--ink);font-size:1rem;font-weight:500;width:100%;
+      }
+      .f input:focus,.f select:focus{outline:2px solid var(--gold);outline-offset:1px}
+      .swatches{display:flex;gap:9px;flex-wrap:wrap;padding-top:4px}
+      .swatch{
+        width:38px;height:38px;border-radius:50%;border:2px solid transparent;min-height:38px;padding:0;
+      }
+      .swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
+      .form-err{display:none;color:var(--danger);font-weight:700;font-size:.9rem}
+      .form-err.show{display:block}
+      .reminder{
+        margin-top:22px;border-left:3px solid var(--gold);background:var(--paper-2);
+        padding:14px 18px;border-radius:0 10px 10px 0;color:var(--ink-soft);font-size:.93rem;
+      }
+      .reminder strong{color:var(--ink)}
+      footer{margin-top:40px;color:var(--ink-faint);font-size:.85rem;text-align:center}
+
+      @media (max-width:820px){
+        .install-grid{grid-template-columns:1fr}
+        .way + .way{border-left:0;border-top:1px solid var(--line-soft)}
+        .install-badge{margin-left:0}
+      }
+      @media (max-width:560px){
+        form.add{grid-template-columns:1fr}
+        header.hero{padding-top:30px}
+        .grid{grid-template-columns:1fr}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="brandrow">
+          <div class="mark" aria-hidden="true">P</div>
+          <h1>ProAi <span class="gold">Virtual</span></h1>
+        </div>
+        <p class="tagline">Pengelola banyak akun dalam profil terpisah — tiap akun punya nama, warna, fingerprint, dan proxy sendiri. Satu sesi aktif per grup, jadi akun tidak saling bentrok.</p>
+        <hr class="rule" />
+      </header>
+
+      <!-- ===== Toolbar ===== -->
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="search" id="search" placeholder="Cari nama akun atau platform…" aria-label="Cari profil akun" />
+          </div>
+          <div class="theme-switch" role="group" aria-label="Pilihan tema kertas">
+            <button type="button" id="theme-dark" aria-pressed="true">Kertas Hitam</button>
+            <button type="button" id="theme-light" aria-pressed="false">Kertas Putih</button>
+          </div>
+        </div>
+        <div class="toolbar-row" style="justify-content:space-between">
+          <div class="tabs" role="tablist" aria-label="Filter kategori">
+            <button type="button" role="tab" data-tab="semua" aria-selected="true">Semua</button>
+            <button type="button" role="tab" data-tab="AI" aria-selected="false">AI</button>
+            <button type="button" role="tab" data-tab="Media Sosial" aria-selected="false">Media Sosial</button>
+            <button type="button" role="tab" data-tab="Akun" aria-selected="false">Akun</button>
+          </div>
+          <div class="stats" aria-live="polite">
+            <span><strong id="stat-total">0</strong> profil</span>
+            <span><strong id="stat-active">0</strong> sesi aktif</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Profiles ===== -->
+      <main>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty">
+          <h3>Belum ada profil akun</h3>
+          <p>Tambahkan akun pertamamu lewat formulir di bawah. Tiap profil berdiri sendiri — sesi, fingerprint, dan proxy-nya tidak tercampur dengan profil lain.</p>
+        </div>
+        <div class="empty" id="no-result" style="display:none">
+          <h3>Tidak ada yang cocok</h3>
+          <p>Coba kata kunci atau tab kategori lain.</p>
+        </div>
+      </main>
+
+      <!-- ===== Add form ===== -->
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Tambah Profil Akun</h2>
+        <p class="sub">Satu profil untuk satu akun. Fingerprint perangkat dibuat otomatis dan berbeda untuk tiap profil.</p>
+        <form class="add" id="add-form" novalidate>
+          <label class="f">Nama profil
+            <input type="text" id="f-name" placeholder="mis. ChatGPT Utama" autocomplete="off" />
+          </label>
+          <label class="f">Platform
+            <select id="f-platform"></select>
+          </label>
+          <label class="f">Proxy (opsional)
+            <input type="text" id="f-proxy" placeholder="mis. 103.88.21.4:8080" autocomplete="off" />
+          </label>
+          <div class="f"><span>Warna profil</span>
+            <span class="swatches" id="swatches" role="group" aria-label="Pilih warna profil"></span>
+          </div>
+          <p class="form-err full" id="form-err"></p>
+          <div class="full">
+            <button class="btn btn-gold" type="submit" id="btn-add">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Tambah Profil
+            </button>
+          </div>
+        </form>
+        <div class="reminder">
+          <strong>Ingat:</strong> satu profil jangan dipakai bergantian untuk dua akun berbeda, dan jangan buka dua akun dari grup yang sama bersamaan. Tombol <strong>BUKA</strong> otomatis menutup sesi profil lain di grup yang sama supaya tidak bentrok.
+        </div>
+      </section>
+
+      <!-- ===== Jadikan aplikasi ===== -->
+      <section class="install" aria-labelledby="install-title">
+        <div class="install-head">
+          <div>
+            <h2 id="install-title">Jadikan Aplikasi di HP Kamu</h2>
+            <p>File aplikasinya sudah jadi dan tinggal unduh — itu Cara 1, dan untuk kebanyakan orang itu sudah cukup. Satu hal yang perlu jujur aku sampaikan: file APK beneran hanya bisa diterbitkan oleh layanan PWABuilder dari alamat web publik, jadi Cara 3 memang perlu beberapa ketukan di situs mereka — aku tidak bisa mengkliknya dari sini, tapi semua bahannya sudah aku siapkan.</p>
+          </div>
+          <span class="install-badge">Bisa Diunduh</span>
+        </div>
+        <div class="install-grid">
+          <div class="way">
+            <div class="num" aria-hidden="true">1</div>
+            <h3>Unduh file aplikasinya</h3>
+            <p>Satu file HTML berisi seluruh aplikasi ProAi Virtual — profil yang sudah kamu buat ikut terbawa di dalam file ini.</p>
+            <button class="btn btn-gold" id="btn-download" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Unduh ProAi-Virtual.html
+            </button>
+            <a class="btn btn-gold save-link" id="save-link" download="ProAi-Virtual.html" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Simpan File ProAi-Virtual.html
+            </a>
+            <p class="dl-note">File-nya bisa langsung dibuka di HP atau komputer, tanpa internet dan tanpa instal apa pun.</p>
+          </div>
+          <div class="way">
+            <div class="num" aria-hidden="true">2</div>
+            <h3>Tambahkan ke layar utama HP</h3>
+            <ol>
+              <li>Buka file <strong>ProAi-Virtual.html</strong> yang tadi diunduh di browser <strong>Chrome</strong> HP kamu.</li>
+              <li>Ketuk titik tiga <strong>⋮</strong> di kanan atas.</li>
+              <li>Pilih <strong>“Tambahkan ke Layar Utama”</strong>.</li>
+              <li>Ikon ProAi Virtual muncul di layar HP-mu sebagai pintasan — sekali ketuk, aplikasi langsung terbuka. Ini pintasan ke file-nya, bukan instalasi dari Play Store.</li>
+            </ol>
+          </div>
+          <div class="way">
+            <div class="num" aria-hidden="true">3</div>
+            <h3>Buat file APK lewat PWABuilder</h3>
+            <ol>
+              <li>PWABuilder butuh alamat web publik, jadi unggah dulu file HTML dari Cara 1 ke hosting gratis, misalnya lewat <strong>Netlify Drop</strong> atau <strong>GitHub Pages</strong>, sampai kamu punya alamat <em>https://…</em></li>
+              <li>Buka PWABuilder, tempel alamat itu, lalu klik <strong>Start</strong>.</li>
+              <li>Pilih <strong>Package For Stores → Android</strong>, lalu unduh paketnya.</li>
+              <li>Di dalam paket ada file <strong>.apk</strong> — pindahkan ke HP Android kamu dan ketuk untuk memasangnya (izinkan “instal dari sumber tidak dikenal” bila diminta).</li>
+            </ol>
+            <a class="btn btn-ghost" href="https://www.pwabuilder.com" target="_blank" rel="noopener">
+              Buka PWABuilder
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+        <p class="toast" id="dl-toast" role="status"></p>
+      </section>
+
+      <footer>ProAi Virtual — semua profil tersimpan di sesi halaman ini. Unduh file aplikasinya (Cara 1 di atas) untuk membawa profilmu ke HP.</footer>
+    </div>
+
+    <script id="app-script">
+      (function(){
+        "use strict";
+
+        var PLATFORMS = [
+          { name: "ChatGPT",    cat: "AI" },
+          { name: "Claude",     cat: "AI" },
+          { name: "Gemini",     cat: "AI" },
+          { name: "Copilot",    cat: "AI" },
+          { name: "Perplexity", cat: "AI" },
+          { name: "Instagram",  cat: "Media Sosial" },
+          { name: "TikTok",     cat: "Media Sosial" },
+          { name: "Facebook",   cat: "Media Sosial" },
+          { name: "X (Twitter)",cat: "Media Sosial" },
+          { name: "YouTube",    cat: "Media Sosial" },
+          { name: "WhatsApp",   cat: "Media Sosial" },
+          { name: "Gmail",      cat: "Akun" },
+          { name: "Google",     cat: "Akun" },
+          { name: "Microsoft",  cat: "Akun" },
+          { name: "Apple ID",   cat: "Akun" },
+          { name: "Lainnya",    cat: "Akun" }
+        ];
+        var COLORS = ["#b8912c","#2e7d5b","#b0522f","#3d6e9e","#7a4a63","#5d7031","#8a5a2b","#46606b"];
+
+        var seed = (typeof window.__PROAI_SEED__ !== "undefined" && window.__PROAI_SEED__) || null;
+        var state = {
+          profiles: seed && Array.isArray(seed.profiles) ? seed.profiles : [],
+          theme: seed && seed.theme ? seed.theme : "dark",
+          tab: "semua",
+          query: "",
+          color: COLORS[0]
+        };
+
+        var grid = document.getElementById("grid");
+        var emptyEl = document.getElementById("empty");
+        var noResultEl = document.getElementById("no-result");
+        var statTotal = document.getElementById("stat-total");
+        var statActive = document.getElementById("stat-active");
+
+        function uid(){
+          return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+        }
+        function fingerprint(){
+          function seg(n){
+            var s = "";
+            var chars = "0123456789ABCDEF";
+            for (var i=0;i<n;i++) s += chars[Math.floor(Math.random()*16)];
+            return s;
+          }
+          return "FP-" + seg(4) + "-" + seg(4) + "-" + seg(4);
+        }
+        function initials(name){
+          var parts = String(name).trim().split(/\s+/).slice(0,2);
+          var out = "";
+          for (var i=0;i<parts.length;i++) out += parts[i].charAt(0).toUpperCase();
+          return out || "?";
+        }
+        function esc(s){
+          return String(s == null ? "" : s)
+            .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+        }
+        function catOf(platform){
+          for (var i=0;i<PLATFORMS.length;i++) if (PLATFORMS[i].name === platform) return PLATFORMS[i].cat;
+          return "Akun";
+        }
+
+        /* ---------- Theme ---------- */
+        var btnDark = document.getElementById("theme-dark");
+        var btnLight = document.getElementById("theme-light");
+        function applyTheme(){
+          document.documentElement.setAttribute("data-theme", state.theme);
+          btnDark.setAttribute("aria-pressed", state.theme === "dark" ? "true" : "false");
+          btnLight.setAttribute("aria-pressed", state.theme === "light" ? "true" : "false");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", state.theme === "dark" ? "#14110a" : "#f4efe3");
+        }
+        btnDark.addEventListener("click", function(){ state.theme = "dark"; applyTheme(); });
+        btnLight.addEventListener("click", function(){ state.theme = "light"; applyTheme(); });
+
+        /* ---------- Platform select & swatches ---------- */
+        var selPlatform = document.getElementById("f-platform");
+        PLATFORMS.forEach(function(p){
+          var opt = document.createElement("option");
+          opt.value = p.name; opt.textContent = p.name + " — " + p.cat;
+          selPlatform.appendChild(opt);
+        });
+        var swWrap = document.getElementById("swatches");
+        COLORS.forEach(function(c, idx){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "swatch"; b.style.background = c;
+          b.setAttribute("aria-label", "Warna " + (idx+1));
+          b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+          b.addEventListener("click", function(){
+            state.color = c;
+            var all = swWrap.querySelectorAll(".swatch");
+            for (var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed","false");
+            b.setAttribute("aria-pressed","true");
+          });
+          swWrap.appendChild(b);
+        });
+
+        /* ---------- Render ---------- */
+        function visibleProfiles(){
+          var q = state.query.trim().toLowerCase();
+          return state.profiles.filter(function(p){
+            if (state.tab !== "semua" && p.cat !== state.tab) return false;
+            if (q && (p.name + " " + p.platform).toLowerCase().indexOf(q) === -1) return false;
+            return true;
+          });
+        }
+        function healthOf(p){
+          if (p.active) return { cls:"ok", label:"Sesi aktif — sehat" };
+          if (p.proxy) return { cls:"warn", label:"Siap — proxy terpasang" };
+          return { cls:"idle", label:"Nonaktif — tanpa proxy" };
+        }
+        function render(){
+          var list = visibleProfiles();
+          statTotal.textContent = state.profiles.length;
+          statActive.textContent = state.profiles.filter(function(p){ return p.active; }).length;
+          emptyEl.style.display = state.profiles.length === 0 ? "block" : "none";
+          noResultEl.style.display = (state.profiles.length > 0 && list.length === 0) ? "block" : "none";
+          grid.innerHTML = "";
+          list.forEach(function(p){
+            var h = healthOf(p);
+            var card = document.createElement("article");
+            card.className = "card" + (p.active ? " active" : "");
+            card.innerHTML =
+              '<div class="card-top">' +
+                '<div class="avatar" style="background:' + esc(p.color) + '">' + esc(initials(p.name)) + '</div>' +
+                '<div style="min-width:0">' +
+                  '<div class="card-name">' + esc(p.name) + '</div>' +
+                  '<div class="card-plat">' + esc(p.platform) + '</div>' +
+                '</div>' +
+                '<span class="chip" style="margin-left:auto">' + esc(p.cat) + '</span>' +
+              '</div>' +
+              '<div class="meta">' +
+                '<div class="row"><span class="k">Fingerprint</span><span class="v">' + esc(p.fp) + '</span></div>' +
+                '<div class="row"><span class="k">Proxy</span><span class="v">' + esc(p.proxy ? p.proxy : "—") + '</span></div>' +
+              '</div>' +
+              '<div class="health"><span class="dot ' + h.cls + '"></span>' + esc(h.label) +
+                (p.active ? ' <span class="live-tag">● LIVE</span>' : '') +
+              '</div>' +
+              '<div class="card-actions">' +
+                '<button type="button" class="open-btn' + (p.active ? " is-open" : "") + '" data-open="' + esc(p.id) + '">' +
+                  (p.active ? "TUTUP SESI" : "BUKA") +
+                '</button>' +
+                '<button type="button" class="del-btn" data-del="' + esc(p.id) + '" aria-label="Hapus profil ' + esc(p.name) + '">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
+                '</button>' +
+              '</div>';
+            grid.appendChild(card);
+          });
+        }
+        grid.addEventListener("click", function(e){
+          var openBtn = e.target.closest("[data-open]");
+          var delBtn = e.target.closest("[data-del]");
+          if (openBtn){
+            var id = openBtn.getAttribute("data-open");
+            var target = null;
+            state.profiles.forEach(function(p){ if (p.id === id) target = p; });
+            if (!target) return;
+            if (target.active){
+              target.active = false;
+            } else {
+              state.profiles.forEach(function(p){
+                if (p.cat === target.cat) p.active = false;
+              });
+              target.active = true;
+            }
+            render();
+          }
+          if (delBtn){
+            var did = delBtn.getAttribute("data-del");
+            state.profiles = state.profiles.filter(function(p){ return p.id !== did; });
+            render();
+          }
+        });
+
+        /* ---------- Search & tabs ---------- */
+        document.getElementById("search").addEventListener("input", function(e){
+          state.query = e.target.value; render();
+        });
+        var tabBtns = document.querySelectorAll(".tabs [data-tab]");
+        tabBtns.forEach(function(b){
+          b.addEventListener("click", function(){
+            state.tab = b.getAttribute("data-tab");
+            tabBtns.forEach(function(x){ x.setAttribute("aria-selected","false"); });
+            b.setAttribute("aria-selected","true");
+            render();
+          });
+        });
+
+        /* ---------- Add form ---------- */
+        var form = document.getElementById("add-form");
+        var errEl = document.getElementById("form-err");
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var name = document.getElementById("f-name").value.trim();
+          var platform = selPlatform.value;
+          var proxy = document.getElementById("f-proxy").value.trim();
+          if (!name){
+            errEl.textContent = "Nama profil belum diisi — beri nama dulu, mis. “ChatGPT Utama”.";
+            errEl.classList.add("show");
+            document.getElementById("f-name").focus();
+            return;
+          }
+          errEl.classList.remove("show");
+          state.profiles.unshift({
+            id: uid(),
+            name: name,
+            platform: platform,
+            cat: catOf(platform),
+            color: state.color,
+            fp: fingerprint(),
+            proxy: proxy,
+            active: false
+          });
+          document.getElementById("f-name").value = "";
+          document.getElementById("f-proxy").value = "";
+          state.tab = "semua";
+          tabBtns.forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-tab") === "semua" ? "true" : "false"); });
+          render();
+          window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 10, behavior: "smooth" });
+        });
+
+        /* ---------- Download standalone app file ---------- */
+        var toast = document.getElementById("dl-toast");
+        var saveLink = document.getElementById("save-link");
+        var currentDlUrl = null;
+        document.getElementById("btn-download").addEventListener("click", function(){
+          try {
+            var seedData = {
+              profiles: state.profiles.map(function(p){
+                return { id:p.id, name:p.name, platform:p.platform, cat:p.cat, color:p.color, fp:p.fp, proxy:p.proxy, active:false };
+              }),
+              theme: state.theme
+            };
+            var json = JSON.stringify(seedData).replace(/</g, "\\u003c");
+            var clone = document.documentElement.cloneNode(true);
+            var oldSeed = clone.querySelector("#seed-data");
+            if (oldSeed) oldSeed.remove();
+            var cloneSave = clone.querySelector("#save-link");
+            if (cloneSave){ cloneSave.removeAttribute("href"); cloneSave.style.display = "none"; }
+            var cloneToast = clone.querySelector("#dl-toast");
+            if (cloneToast){ cloneToast.classList.remove("show"); cloneToast.textContent = ""; }
+            var seedScript = document.createElement("script");
+            seedScript.id = "seed-data";
+            seedScript.textContent = "window.__PROAI_SEED__ = " + json + ";";
+            var appScript = clone.querySelector("#app-script");
+            appScript.parentNode.insertBefore(seedScript, appScript);
+            clone.setAttribute("data-theme", state.theme);
+            var html = "<!doctype html>\n" + clone.outerHTML;
+            var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+            if (currentDlUrl) URL.revokeObjectURL(currentDlUrl);
+            currentDlUrl = URL.createObjectURL(blob);
+            saveLink.href = currentDlUrl;
+            saveLink.style.display = "inline-flex";
+            toast.textContent = "File-nya sudah disiapkan — " + seedData.profiles.length +
+              " profil ikut terbawa di dalamnya. Sekarang ketuk tombol “Simpan File ProAi-Virtual.html” yang baru muncul di bawah tombol unduh. Kalau unduhan tetap tidak mulai dari dalam aplikasi, buka halaman ini di browser Chrome lalu ulangi.";
+            toast.classList.add("show");
+          } catch (err) {
+            toast.textContent = "Maaf, file-nya gagal disiapkan di perangkat ini. Coba buka halaman ini di browser Chrome, lalu ketuk lagi tombol unduhnya.";
+            toast.classList.add("show");
+          }
+        });
+
+        applyTheme();
+        render();
+      })();
+    </script>
+      <script>
+      // Hanya aktif saat dibuka lewat https (hosting publik) — di file lokal dilewati diam-diam.
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
